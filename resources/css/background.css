@@ -1,0 +1,67 @@
+:root {
+  --one: #e5f000;
+  --two: #0fc1e0;
+  --three: #647deb;
+}
+
+body {
+  background-color: var(--one);
+  margin: 0
+}
+
+svg {
+  height: 100vh;
+  width: 100%;
+  display: block;
+}
+
+rect[y="0"] {
+  fill: var(--two)
+}
+
+rect[y="100"] {
+  fill: var(--one)
+}
+
+path {
+  transition: 1.2s cubic-bezier(.22, 1, .36, 1);
+  fill: none;
+  stroke: var(--two);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+
+}
+
+#floor {
+  stroke: url(#one);
+}
+
+rect[y="100"] {
+  fill: url(#one)
+}
+
+
+#roof {
+  stroke: url(#two);
+}
+
+rect[y="0"] {
+  fill: url(#two)
+}
+
+#one :first-child {
+  stop-color: var(--one)
+}
+
+#one :last-child {
+  stop-color: var(--one)
+}
+
+#two :first-child {
+  stop-color: var(--two)
+}
+
+#two :last-child {
+  stop-color: var(--three)
+}
