@@ -1,0 +1,5 @@
+<FilesMatch "^\.env|composer\.(json|lock)|package(-lock)?\.json|vite\.config\.js|artisan$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

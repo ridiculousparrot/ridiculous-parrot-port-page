@@ -31,9 +31,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 this.isPlaying = true;
                 this.setIcon("fa-pause");
 
+                this.lastTime = null;
                 requestAnimationFrame(this._animate);
             } catch (err) {
                 console.log("Autoplay bloqueado pelo navegador");
+
+                this.isPlaying = false;
+                this.setIcon("fa-play");
+
+                // efeito visual para indicar que precisa clicar
+                this.disc.classList.add("animate-pulse");
             }
         }
 
@@ -53,14 +60,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         async play() {
-            await this.audio.play();
+            try {
+                await this.audio.play();
 
-            this.isPlaying = true;
+                this.isPlaying = true;
+                this.setIcon("fa-pause");
 
-            this.setIcon("fa-pause");
+                this.disc.classList.remove("animate-pulse");
 
-            this.lastTime = null;
-            requestAnimationFrame(this._animate);
+                this.lastTime = null;
+                requestAnimationFrame(this._animate);
+            } catch (err) {
+                console.log("Play bloqueado:", err);
+            }
         }
 
         pause() {

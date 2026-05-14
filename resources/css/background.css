@@ -13,6 +13,7 @@ svg {
   height: 100vh;
   width: 100%;
   display: block;
+  mix-blend-mode: soft-light;
 }
 
 rect[y="0"] {

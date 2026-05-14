@@ -66,7 +66,7 @@
      display: inline-block;
      padding: 3px 10px;
      border-radius: 99px;
-     font-size: 11px;
+     font-size: 15px;
      font-weight: 500;
      background: rgba(255, 255, 255, .08);
      border: 1px solid rgba(255, 255, 255, .12);
@@ -91,39 +91,75 @@
 
  /* ── MUSIC PLAYER ── */
  .music-player {
-     cursor: pointer;
+     width: 64px;
+     overflow: hidden;
+
+     transition:
+         width .55s cubic-bezier(.22, 1, .36, 1),
+         background-color .3s ease;
+ }
+
+ .music-player.expanded {
+     width: 280px;
+ }
+
+ .player-inner {
+     width: 280px;
+     flex-shrink: 0;
  }
 
  .music-player .player-meta,
  .music-player .player-btn {
-     transition: opacity .35s ease, max-width .4s cubic-bezier(.4, 0, .2, 1);
- }
-
- .music-player .player-meta {
-     max-width: 0;
      opacity: 0;
-     overflow: hidden;
+     transform: translateX(-8px);
      pointer-events: none;
-     white-space: nowrap;
+
+     transition:
+         opacity .25s ease .12s,
+         transform .45s cubic-bezier(.22, 1, .36, 1) .08s;
  }
 
- .music-player .player-btn {
-     max-width: 0;
-     opacity: 0;
-     overflow: hidden;
-     pointer-events: none;
- }
-
- .music-player.expanded .player-meta {
-     max-width: 160px;
-     opacity: 1;
-     pointer-events: auto;
- }
-
+ .music-player.expanded .player-meta,
  .music-player.expanded .player-btn {
-     max-width: 40px;
      opacity: 1;
+     transform: translateX(0);
      pointer-events: auto;
+ }
+
+ @media (min-width: 640px) {
+     .music-player {
+         width: 80px;
+     }
+
+     .music-player.expanded {
+         width: 320px;
+     }
+
+     .player-inner {
+         width: 320px;
+     }
+ }
+
+ @media (min-width: 1024px) {
+     .music-player.expanded {
+         width: 360px;
+     }
+
+     .player-inner {
+         width: 360px;
+     }
+ }
+
+ @media (min-width: 640px) {
+     .music-player.expanded {
+         width: 280px;
+     }
+ }
+
+ @media (min-width: 1024px) {
+     .music-player.expanded {
+         width: 280px;
+     }
  }
 
  /* ── RESPONSIVE ── */
@@ -147,11 +183,7 @@
          display: none !important;
      }
 
-     #textScroll {
-         overflow-y: visible;
-         height: auto;
-         padding-right: 0;
-     }
+
 
      .hero-heading {
          font-size: 1.5rem !important;
@@ -197,7 +229,5 @@
          display: block;
      }
 
-     #textScroll {
-         overflow-y: scroll;
-     }
+
  }

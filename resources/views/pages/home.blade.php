@@ -6,10 +6,37 @@
 
 <x-background />
 
-<main>
-    <x-profile_card />
+
+<x-sidebar />
+
+<main
+    class="
+fixed inset-0
+z-10
+
+bg-black/35
+backdrop-blur-md
+
+border border-white/10
+
+overflow-y-auto
+overflow-x-hidden
+
+scroll-smooth
+">
+    @include('sections.introduction')
+
+    @include('sections.me')
+
+    @include('sections.formation')
+
+    @include('sections.work')
+
+    @include('sections.projects')
+
+    <x-footer />
+
 </main>
 
-<x-music_player />
 
 @endsection
